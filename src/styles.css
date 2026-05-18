@@ -1,0 +1,198 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Dark Neo-Bancaire — Yasami Core+
+ * Black canvas, emerald accents, mono labels for KPIs.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-admin-purple: var(--admin-purple);
+  --color-admin-amber: var(--admin-amber);
+  --color-admin-rose: var(--admin-rose);
+  --color-admin-cyan: var(--admin-cyan);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --animate-blob: blob-float 25s ease-in-out infinite;
+  --animate-blob-delayed: blob-float 30s ease-in-out infinite reverse;
+  --animate-fade-up: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  33% { transform: translate(40px, -60px) scale(1.2); opacity: 0.6; }
+  66% { transform: translate(-30px, 30px) scale(0.9); opacity: 0.4; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.72 0.17 162 / 0.2); }
+  50% { box-shadow: 0 0 40px oklch(0.72 0.17 162 / 0.5); }
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Canvas — true black */
+  --background: oklch(0.04 0 0);
+  --foreground: oklch(0.93 0.01 240);
+  --card: oklch(0.08 0.01 240);
+  --card-foreground: oklch(0.93 0.01 240);
+  --popover: oklch(0.08 0.01 240);
+  --popover-foreground: oklch(0.93 0.01 240);
+
+  /* Primary — emerald (#10b981) */
+  --primary: oklch(0.72 0.17 162);
+  --primary-foreground: oklch(0.04 0 0);
+  --primary-glow: oklch(0.78 0.16 180);
+
+  /* Secondary — slate */
+  --secondary: oklch(0.18 0.01 240);
+  --secondary-foreground: oklch(0.93 0.01 240);
+
+  /* Accent — translucent slate */
+  --accent: oklch(0.16 0.01 240);
+  --accent-foreground: oklch(0.93 0.01 240);
+
+  --muted: oklch(0.14 0.01 240);
+  --muted-foreground: oklch(0.62 0.02 240);
+
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.06);
+  --ring: oklch(0.72 0.17 162);
+
+  /* Per-admin neon overlays */
+  --admin-purple: oklch(0.66 0.22 305);
+  --admin-amber: oklch(0.78 0.17 70);
+  --admin-rose: oklch(0.66 0.22 15);
+  --admin-cyan: oklch(0.78 0.13 220);
+
+  /* Gradients */
+  --gradient-hero: radial-gradient(60% 50% at 50% 0%, oklch(0.72 0.17 162 / 0.18), transparent 70%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.72 0.17 162), oklch(0.78 0.13 220));
+  --gradient-subtle: linear-gradient(180deg, oklch(0.04 0 0), oklch(0.06 0.01 240));
+
+  /* Shadows / glows */
+  --shadow-elegant: 0 18px 50px -20px oklch(0 0 0 / 0.8);
+  --shadow-glow: 0 0 35px oklch(0.72 0.17 162 / 0.45);
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 40px -16px oklch(0 0 0 / 0.6);
+
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --chart-1: oklch(0.72 0.17 162);
+  --chart-2: oklch(0.78 0.13 220);
+  --chart-3: oklch(0.66 0.22 305);
+  --chart-4: oklch(0.78 0.17 70);
+  --chart-5: oklch(0.66 0.22 15);
+
+  --sidebar: oklch(0.06 0.01 240);
+  --sidebar-foreground: oklch(0.93 0.01 240);
+  --sidebar-primary: oklch(0.72 0.17 162);
+  --sidebar-primary-foreground: oklch(0.04 0 0);
+  --sidebar-accent: oklch(0.14 0.01 240);
+  --sidebar-accent-foreground: oklch(0.93 0.01 240);
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  --sidebar-ring: oklch(0.72 0.17 162);
+}
+
+.dark {
+  /* The app is dark by default; .dark mirrors :root. */
+  --background: oklch(0.04 0 0);
+  --foreground: oklch(0.93 0.01 240);
+  --card: oklch(0.08 0.01 240);
+  --card-foreground: oklch(0.93 0.01 240);
+  --popover: oklch(0.08 0.01 240);
+  --popover-foreground: oklch(0.93 0.01 240);
+  --primary: oklch(0.72 0.17 162);
+  --primary-foreground: oklch(0.04 0 0);
+  --secondary: oklch(0.18 0.01 240);
+  --secondary-foreground: oklch(0.93 0.01 240);
+  --muted: oklch(0.14 0.01 240);
+  --muted-foreground: oklch(0.62 0.02 240);
+  --accent: oklch(0.16 0.01 240);
+  --accent-foreground: oklch(0.93 0.01 240);
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.06);
+  --ring: oklch(0.72 0.17 162);
+  --sidebar: oklch(0.06 0.01 240);
+  --sidebar-foreground: oklch(0.93 0.01 240);
+  --sidebar-primary: oklch(0.72 0.17 162);
+  --sidebar-primary-foreground: oklch(0.04 0 0);
+  --sidebar-accent: oklch(0.14 0.01 240);
+  --sidebar-accent-foreground: oklch(0.93 0.01 240);
+  --sidebar-border: oklch(1 0 0 / 0.08);
+  --sidebar-ring: oklch(0.72 0.17 162);
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50ojIw2boKoduKmMEVuLyfMZhrib2Bg-4.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('https://fonts.gstatic.com/s/jetbrainsmono/v20/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPVmUsaaDhw.woff2') format('woff2');
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: oklch(0.72 0.17 162 / 0.3);
+  }
+}
